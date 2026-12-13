@@ -1,0 +1,145 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="arsitektur-ai" name="Arsitektur Fitur AI">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Judul -->
+        <mxCell id="title" value="&lt;b&gt;Arsitektur Fitur AI: Saran Prioritas Tugas&lt;/b&gt;&lt;br&gt;Frontend → Backend → Provider AI → Backend → Frontend" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="300" y="0" width="800" height="50" as="geometry" />
+        </mxCell>
+
+
+        <!-- Penanda trust boundary -->
+        <mxCell id="tb1" value="&lt;b&gt;Trust boundary 1&lt;/b&gt;&lt;br&gt;klien → server" style="text;html=1;align=center;fontSize=11;fontColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="315" y="610" width="90" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tb1line" style="endArrow=none;html=1;dashed=1;strokeColor=#b85450;strokeWidth=3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="50" as="sourcePoint" />
+            <mxPoint x="360" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tb2" value="&lt;b&gt;Trust boundary 2&lt;/b&gt;&lt;br&gt;server ↔ provider AI" style="text;html=1;align=center;fontSize=11;fontColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="945" y="610" width="110" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tb2line" style="endArrow=none;html=1;dashed=1;strokeColor=#d79b00;strokeWidth=3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="50" as="sourcePoint" />
+            <mxPoint x="1000" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ZONA KLIEN -->
+        <mxCell id="zoneClient" value="&lt;b&gt;Zona Klien (TIDAK dipercaya)&lt;/b&gt;&lt;br&gt;Browser pengguna" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#b85450;strokeWidth=2;fillColor=#fdf3f2;verticalAlign=top;align=center;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="300" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="&lt;b&gt;Pengguna&lt;/b&gt;" style="shape=umlActor;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=6;html=1;" vertex="1" parent="1">
+          <mxGeometry x="155" y="105" width="30" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="fe" value="&lt;b&gt;Frontend (React + Vite)&lt;/b&gt;&lt;br&gt;TaskForm: judul + deskripsi (teks bebas)&lt;br&gt;Tombol &quot;Sarankan prioritas (AI)&quot;&lt;br&gt;&lt;i&gt;Hanya menyimpan JWT, tidak ada API key&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="draft" value="&lt;b&gt;Draf saran AI&lt;/b&gt; (kotak kuning)&lt;br&gt;Dropdown prioritas terisi + alasan&lt;br&gt;Pengguna memeriksa / mengubah&lt;br&gt;&lt;i&gt;Belum tersimpan ke database&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="save" value="&lt;b&gt;Human-in-the-loop&lt;/b&gt;&lt;br&gt;Pengguna menekan &quot;Simpan Tugas&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="260" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ZONA SERVER -->
+        <mxCell id="zoneServer" value="&lt;b&gt;Zona Server (dipercaya): Backend NestJS&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#82b366;strokeWidth=2;fillColor=#f3f9f1;verticalAlign=top;align=center;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="400" y="60" width="560" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="ep" value="&lt;b&gt;POST /ai/suggest-priority&lt;/b&gt;&lt;br&gt;AiController" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="95" width="240" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="guard" value="&lt;b&gt;1. JwtAuthGuard&lt;/b&gt;&lt;br&gt;Tanpa token valid → 401" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="420" y="160" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dto" value="&lt;b&gt;2. ValidationPipe + SuggestPriorityDto&lt;/b&gt;&lt;br&gt;title 3–200 karakter, description ≤ 1000&lt;br&gt;Tidak valid → 400 (tidak dikirim ke model)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="420" y="225" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" value="&lt;b&gt;3. AiService&lt;/b&gt;&lt;br&gt;System prompt + teks pengguna di dalam &amp;lt;task&amp;gt; (data, bukan perintah)&lt;br&gt;temperature 0, timeout 15 detik" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="420" y="310" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="norm" value="&lt;b&gt;5. parseAiPriority() / normalizePriority()&lt;/b&gt;&lt;br&gt;priority ∈ {low, medium, high}&lt;br&gt;reason di-trim, maks. 200 karakter&lt;br&gt;Format salah → fallback &quot;medium&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="420" y="400" width="240" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks" value="&lt;b&gt;POST /tasks&lt;/b&gt;&lt;br&gt;CreateTaskDto → TasksService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="500" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="err" value="&lt;b&gt;Pemetaan error (AiService)&lt;/b&gt;&lt;br&gt;API key salah (401/403) → 502&lt;br&gt;Kuota habis (429) / timeout → 503&lt;br&gt;Detail provider hanya di log server" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="700" y="95" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="env" value="&lt;b&gt;.env backend (lokasi API key)&lt;/b&gt;&lt;br&gt;AI_API_KEY, AI_API_URL, AI_MODEL&lt;br&gt;&lt;i&gt;hanya dibaca di server&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="700" y="215" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;tabel tasks (via Prisma)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="740" y="490" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ZONA PIHAK KETIGA -->
+        <mxCell id="zoneAi" value="&lt;b&gt;Zona Pihak Ketiga&lt;/b&gt;&lt;br&gt;Output model TIDAK dipercaya" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#d79b00;strokeWidth=2;fillColor=#fff8ee;verticalAlign=top;align=center;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="250" width="300" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="groq" value="&lt;b&gt;4. Groq API&lt;/b&gt;&lt;br&gt;/openai/v1/chat/completions&lt;br&gt;model: openai/gpt-oss-20b&lt;br&gt;response_format: json_object" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="300" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- ALUR -->
+        <mxCell id="e1" value="isi judul/deskripsi" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="user" target="fe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="HTTPS + Bearer JWT&lt;br&gt;{ title, description }" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="fe" target="ep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="ep" target="guard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="guard" target="dto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="dto" target="svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.15;entryDx=0;entryDy=0;" edge="1" parent="1" source="env" target="svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="bila gagal" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#b85450;fontSize=10;fontColor=#b85450;labelBackgroundColor=#ffffff;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="svc" target="err">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="310" />
+              <mxPoint x="670" y="195" />
+              <mxPoint x="815" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="Authorization: Bearer AI_API_KEY&lt;br&gt;system + user message" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.375;entryDx=0;entryDy=0;" edge="1" parent="1" source="svc" target="groq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="respons mentah model&lt;br&gt;(bisa salah / terkena injection)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;strokeColor=#d79b00;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="groq" target="norm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="{ priority, reason }&lt;br&gt;yang sudah dinormalisasi&lt;br&gt;(atau pesan error jelas)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="norm" target="draft">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="pengguna setuju" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="draft" target="save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="Bearer JWT" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="save" target="tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="INSERT" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="tasks" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Keterangan -->
+        <mxCell id="legend" value="&lt;b&gt;Keterangan&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Lokasi API key:&lt;/b&gt; hanya di &lt;i&gt;.env&lt;/i&gt; backend, dipakai oleh AiService di endpoint &lt;b&gt;POST /ai/suggest-priority&lt;/b&gt;. Frontend tidak pernah melihat key.&lt;br&gt;• &lt;b&gt;Input → output terstruktur:&lt;/b&gt; judul + deskripsi tugas (teks bebas) → { priority: low | medium | high, reason: string }.&lt;br&gt;• &lt;b&gt;Trust boundary 1:&lt;/b&gt; semua input dari browser divalidasi (JWT + DTO) sebelum diproses.&lt;br&gt;• &lt;b&gt;Trust boundary 2:&lt;/b&gt; balasan model dianggap tidak dipercaya, jadi selalu melewati normalisasi sebelum dikirim ke frontend.&lt;br&gt;• &lt;b&gt;Human-in-the-loop:&lt;/b&gt; hasil AI hanya draf; data baru masuk database lewat POST /tasks setelah pengguna menekan &quot;Simpan Tugas&quot;." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="20" y="655" width="1320" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
