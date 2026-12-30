@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module.js';
+import { requireEnv } from './require-env.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -16,8 +17,8 @@ async function bootstrap() {
   );
   app.enableShutdownHooks();
 
-  // Allow the React app (running on another port) to call this API.
-  app.enableCors();
+  // Only the React app at FRONTEND_URL may call this API from a browser.
+  app.enableCors({ origin: requireEnv('FRONTEND_URL') });
 
   await app.listen(process.env.PORT ?? 3000);
 }

@@ -17,8 +17,10 @@ describe('TasksController', () => {
     controller = module.get(TasksController);
   });
 
-  it('returns all tasks from the service', async () => {
+  it('returns the tasks of the logged-in user', async () => {
     service.findAll.mockResolvedValue([{ id: '1', title: 'Belajar' }]);
-    expect(await controller.findAll()).toHaveLength(1);
+    const req = { user: { id: 'user-1', email: 'a@example.com' } };
+    expect(await controller.findAll(req)).toHaveLength(1);
+    expect(service.findAll).toHaveBeenCalledWith('user-1');
   });
 });
