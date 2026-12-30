@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { api, type NewTask, type Priority } from '../api';
+import { validateTitle } from '../utils/taskUtils';
 
 interface Props {
   onSave: (task: NewTask) => Promise<void>;
@@ -37,7 +38,10 @@ export default function TaskForm({ onSave }: Props) {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    setSaveError('');
+    const titleError = validateTitle(title);
+    setSaveError(titleError);
+    if (titleError) return;
+
     setSaving(true);
     try {
       await onSave({
